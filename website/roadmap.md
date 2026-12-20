@@ -1,0 +1,56 @@
+- [ ] Deploy current website to the authorized VPS: root SSH and normal Debian boot verified; app source/config uploaded, media upload stopped after slow transfer (under 1 MB in several minutes). Not serving yet. VPS package preparation attempted; apt update remained running after more than four minutes, no Nginx/Node installed at last check. Blocked on slow VPS network and a production Node artifact (automatic preview validation exposes no deployable output); keep current domain DNS unchanged. HTTPS and real paid checks remain pending.
+- [x] Review SEO foundations and fix approved missing sitemap: router-derived ten public pages, private/auth/API exclusions, robots reference and password-reset noindex; served XML verified, four sitemap/routing tests pass. Live change requires publication; scanner confirmation pending.
+- [x] Replace pink presentation with light sky blue/bright white, bold separated text, raised shared buttons/surfaces and recolored site/app marks; preserve content, media, login and payments. Homepage, both products, pricing and login verified at 375px, 424px and 1280px without overflow/page errors; 17 access/product/download regression tests pass.
+- [x] Audit buyer delivery: all 200 stock keys unique, correct product formats and unused; both private APKs exist. Added access history on user overview, clear Purchases & Access navigation, loading/empty/retry states and button-only downloads with MIME/empty-file validation. 24 session/payment/download tests pass; protected login redirect, anonymous APK and forged callback rejection checked. Real signed-in/paid verification blocked: current backend has no auth users and no real payment was authorized.
+- [x] Polish access choices: matching demo first; lifetime website payment/automatic verified delivery vs daily/weekly/monthly bot-only purchases; each shorter plan has direct bot link and owner draft fallback; Android installation steps corrected. Both products checked at 390px and 1280px with matching videos, working checkout dialogs, no overflow/page errors; 21 payment/reference tests pass. Real paid testing remains separate.
+- [x] Replace OxaPay merchant key through secure form at user's request; stored securely. Open admin on deployed host to synchronize payment verification after replacement.
+- [x] Answer OxaPay merchant form callback/return URL question: lifetime-payment callback and dashboard/billing return, USDT only; key already securely configured.
+- [x] Complete standalone delivery: nonsecret history, verified-owner no-store key retrieval, replay-safe fulfillment and terminal verification; separate product pages with matching demos/how-to, shorter-plan links and owner drafts; mobile checkout checked. 15 disposable PostgreSQL tests and 21 payment/link tests pass; 60 general regression tests pass.
+- [x] Standalone supplied-key delivery: privately imported 100 Instagram and 100 TikTok keys; reserve matching stock and combined 100 slots atomically, verify OxaPay on server, assign once, and show buyer history without a bot. Supplied license validity not independently tested.
+- [x] Upload supplied Instagram.apk and TikTok.apk to private lifetime-apks via Storage API. Stored bytes match originals, public downloads rejected; all 100 keys per product remain unused.
+- [x] Inspect website and existing editor authority; add separate $25 Instagram/TikTok lifetime catalog without rewriting legacy accounts/purchases, preserve design, hide other website offers, add bot/owner links and fail-closed website delivery adapters.
+- [ ] Standalone live verification: owner must open admin on deployed host to sync merchant fingerprint. Real paid checkout, signed-in UI key/download flow and app key acceptance remain unverified (no accounts exist in the current backend and no real payment authorized); isolated database concurrency/ownership/product mapping tests passed, no real inventory used.
+- [x] Fix live-site "login expired" on payment (server now checks logins against the same account server as the browser) and shrink recordings to 720px H.264 with still-image cover against black screens; local playback verified on phone size, live payment needs Vercel redeploy.
+- [x] Align site and installed-app branding to LARPFY for larpfy.store; phone/desktop homepage checked and six account/payment regression tests passed.
+- [ ] Connect larpfy.store on Vercel and verify live auth/payment redirects (blocked: domain has no answering nameservers; owner must finish registrar and Vercel setup).
+- [x] Repair recording startup with post-commit playback and nearby-only loading; bundled actual-frame previews remain visible with video downloads blocked; Instagram/TikTok/Shopify playback verified at 375px and 861px, four regression tests passed. Real-visitor speed data unavailable; high-traffic capacity remains unverified.
+- [x] Soften the light palette: white homepage, muted coral emphasis and soft charcoal text; content/layout preserved, phone and desktop checks passed without page errors.
+- [x] Rebrand to LARPIFY with a new logo, white/coral light colors and updated app icons only; existing content, layout, sections, videos and business behavior preserved; desktop/mobile homepage and login navigation checked, seven regression tests passed.
+- [x] Remix setup: disabled Telegram bot reporting; account/payment information stays in protected /admin, with IP/country included in paid-subscription history; payment callback test passes without Telegram credentials.
+- [x] Restore a clean empty post-remix migration baseline without changing live database data; empty journal and removed inherited files verified.
+- [ ] Verify real OxaPay checkout on the user's host (key passes provider authorization validation here; blocked: preview backend has no auth users for signed-in checkout verification).
+- [x] Handle missing/expired checkout sessions before invoice creation; separate provider authorization errors from login errors and trim merchant keys consistently for invoices and key sync.
+- [ ] Verify remixed /admin with real account/payment records (blocked: remixed backend has no auth users; owner must sign up first, and a real paid transaction needs the merchant key).
+- [x] Add Shopify to workspace quick launch and navigation using bundled platform logos and styled brand names; destination and account routing tests pass.
+- [ ] Verify signed-in Shopify quick launch appearance on mobile and desktop (blocked: no authorized user preview session; owner must sign in).
+- [x] Add Shopify Monthly $25 and Lifetime $30 alongside existing plans and replace the showcase icon with the official Shopify logo; price tests and public logo checks pass.
+- [x] Replace old plan presentation with two premium Instagram/TikTok swipe boxes.
+- [x] Fit Shopify recordings edge-to-edge inside an iPhone shell without cropping or empty margins; add a laptop shell around the Shopify dashboard; all three videos played and fit verified at 375px, 507px and 1280px widths.
+- [x] Add a Shopify Dashboard Insights showcase below the existing platform sections, with App UI and notification demo imagery.
+- [x] Store new prices, add PNG logos, and verify pricing and touch interaction.
+- [x] Match the View Pricing box style and animation to the Get Plan pill.
+- [x] Show the matching homepage App UI recordings and customization tutorials on each non-admin platform Editor page.
+- [x] Premium glass auth card on signup, login, forgot-password and reset-password (readable placeholders, lit edges, focus glow, working eye toggle).
+- [x] Telegram Updates card with logo in the dashboard sidebar, directly under Settings (removed from the Settings page).
+- [x] Keep workspace menus content-height, hide project sections from non-admin users, and style Logout red.
+- [x] Fix oversized public header logos caused by the global media height override; verify mobile/desktop sizing and menu interaction.
+- [x] Plan boxes: soft 24px rounded corners, narrower card, hover lift, lit hairline top edge, refined tier divider (diagonal light-cut sweep removed at the user's request; Get Plan shine kept).
+- [x] "How to Get Subscription (Plan)" glass box on the Pricing/Subscription page with the four steps; the Current plan / Status / Price cards above it removed and the box made compact (2×2 grid on desktop).
+- [x] Add the show/hide password eye toggle to the login page.
+- [ ] Put the real Instagram link on the About page (placeholder used until then).
+- [ ] Confirm the admin price editor saves correctly, including Shopify (blocked: no authorized preview admin session; owner must sign in for the end-to-end check).
+- [ ] Remove or re-link the affiliate program wording still left in Terms.
+- [x] Add plan checkout choices for UPI/INR and upcoming USD payments, with the uploaded QR and copyable UPI ID.
+
+- [x] Refine payment dialog typography and download placement; remove bottom shadows from plan and subscription instruction boxes.
+- [x] Add a 02:00 QR countdown and show Telegram screenshot submission only after expiry; verify the transition.
+- [x] Timeout box: short English heading replaces "Send your payment screenshot"; compact premium layout, verified on phone and desktop.
+- [x] Add amount-prefilled Android UPI payment links for all four payment app logos with Google Play fallbacks; verify generated links (real-device payment approval remains unverified).
+- [ ] Finish OxaPay activation setup (owner account must open admin panel to synchronize the host merchant key).
+- [x] Route admin login and workspace links to the admin panel; destination tests pass.
+- [ ] Create owner account and verify signed-in admin navigation (blocked: requested password rejected by password protection; owner must choose a stronger password).
+- [x] Fix signup/existing login without weakening password protection; real signup, logout and repeat login verified, missing account profiles/roles repaired.
+- [x] Preserve purchased plan names in Telegram drafts; paginate subscription admin history and surface read failures.
+- [ ] Verify real paid activation and bot delivery (blocked: no owner/admin account or payment key sync; both configured Telegram tokens rejected by Telegram).
+- [x] Reduce video decoding/preload work, progress renders, heartbeat frequency and redundant query requests; video playback verified.
+- [ ] Validate capacity for 100k users (requires deployed hosting capacity and a controlled load test, not verified by local functional checks).

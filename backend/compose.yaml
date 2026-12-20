@@ -1,0 +1,131 @@
+name: larpfy-backend
+services:
+  db:
+    image: supabase/postgres:15.8.1.085
+    container_name: larpfy-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf", "-c", "shared_buffers=32MB", "-c", "max_connections=60", "-c", "work_mem=2MB", "-c", "maintenance_work_mem=32MB", "-c", "effective_cache_size=256MB"]
+    volumes:
+      - ./backend-data/db:/var/lib/postgresql/data
+    mem_limit: 384m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      larpfy_internal:
+        aliases: [larpfy-db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  auth:
+    image: supabase/gotrue:v2.199.0
+    container_name: larpfy-auth
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: https://larpfy.store/auth/v1
+      GOTRUE_SITE_URL: https://larpfy.store
+      GOTRUE_URI_ALLOW_LIST: https://larpfy.store/**,https://www.larpfy.store/**
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_JWT_SECRET: ${GOTRUE_JWT_SECRET}
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@larpfy-db:5432/postgres
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_SECURE_EMAIL_CHANGE_ENABLED: "false"
+      GOTRUE_SMTP_ADMIN_EMAIL: admin@larpfy.store
+      GOTRUE_SMTP_HOST: localhost
+      GOTRUE_SMTP_PORT: "587"
+      GOTRUE_SMTP_SENDER_NAME: LARPFY
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      deploy_default:
+        aliases: [larpfy-auth]
+      larpfy_internal:
+        aliases: [larpfy-auth]
+  rest:
+    image: postgrest/postgrest:v12.2.3
+    container_name: larpfy-rest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@larpfy-db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${PGRST_JWT_SECRET}
+      PGRST_SERVER_HOST: 0.0.0.0
+      PGRST_SERVER_PORT: "3000"
+      PGRST_DB_POOL: "10"
+      PGRST_OPENAPI_SERVER_PROXY_URI: https://larpfy.store/rest/v1
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      deploy_default:
+        aliases: [larpfy-rest]
+      larpfy_internal:
+        aliases: [larpfy-rest]
+  storage:
+    image: supabase/storage-api:v1.109.2
+    container_name: larpfy-storage
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ANON_KEY: ${ANON_KEY}
+      SERVICE_KEY: ${SERVICE_KEY}
+      POSTGREST_URL: http://larpfy-rest:3000
+      PGRST_JWT_SECRET: ${PGRST_JWT_SECRET}
+      DATABASE_URL: postgres://supabase_storage_admin:${POSTGRES_PASSWORD}@larpfy-db:5432/postgres
+      FILE_SIZE_LIMIT: "209715200"
+      STORAGE_BACKEND: file
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      TENANT_ID: stub
+      REGION: local
+      GLOBAL_S3_BUCKET: stub
+      ENABLE_IMAGE_TRANSFORMATION: "false"
+      STORAGE_PUBLIC_URL: https://larpfy.store/storage/v1
+    volumes:
+      - /opt/larpfy/backend-data/storage:/var/lib/storage
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      deploy_default:
+        aliases: [larpfy-storage]
+      larpfy_internal:
+        aliases: [larpfy-storage]
+networks:
+  deploy_default:
+    external: true
+  larpfy_internal:
+    name: larpfy_internal
+    internal: true
