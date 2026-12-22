@@ -15,7 +15,13 @@ for key generation/validation) and shown in the user's Purchases & Access page.
 website/        TanStack Start website: landing, dashboard, plans, checkout,
                 Purchases & Access (welcome card, copy key, APK download)
 telegram-bot/   Telegram sales bot (@Insightseditorall_bot): /start /buy /demo
-                /mykey /help, OxaPay checkout, APK + key delivery
+                /mykey /help /free, OxaPay checkout, APK + key delivery.
+                "🆓 Free Instagram APK" bottom-menu button (also inside the
+                Instagram product section and via /free) sends the free
+                Instagram APK instantly — no key/payment, ads included,
+                fewer features; full version via Buy access. Delivery uses
+                the INSTAGRAM_FREE_APK_FILE_ID Telegram file id from bot.env
+                (upload the APK once with bot-vps/upload-apk.ts pattern).
 backend/        Self-hosted Supabase backend compose (Postgres, GoTrue auth,
                 PostgREST, Storage) — secrets replaced with ${VARS}
 compose.yaml    Website container compose (build args + runtime env file)
@@ -82,7 +88,10 @@ files are gitignored. If a secret is ever pasted in chat/screenshot, rotate it.
 - All `.env*` / `runtime.env` / `bot.env` / `backend.env` and secret values
   (backend compose secrets replaced with `${VAR}` placeholders)
 - Binary assets: images, videos, fonts, icons, APK files — code references
-  them; restore your own under `website/src/assets/`, `public/` and storage
+  them; restore your own under `website/src/assets/`, `public/` and storage.
+  The free Instagram APK binary is excluded from this GitHub snapshot; it is
+  included in the Drive `larpfy-code.zip` backup under
+  `telegram-bot/free-apk/Instagram_Free.apk`
 - `node_modules`, build output, database data, backups, user data
 
 ## License / purpose

@@ -29,6 +29,7 @@ const username = await register('Sales bot', publicToken, publicSecret, 'public-
 await telegram(publicToken, 'setMyCommands', { commands: [
   { command: 'start', description: 'Open the menu' },
   { command: 'buy', description: 'Buy access' },
+  { command: 'free', description: 'Free Instagram APK' },
   { command: 'demo', description: 'Demo & how to use' },
   { command: 'mykey', description: 'My APK & keys' },
   { command: 'help', description: 'Help & owner contact' },

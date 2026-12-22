@@ -7,6 +7,9 @@ export function broadcastRequest(chat: string, adminIds: string[], message: Broa
   if (command) return { text: command[1]?.trim() ?? '', copy: false };
   // Commands and receipt IDs must never become announcements.
   if (text?.startsWith('/') || (text && /^\d+$/.test(text))) return null;
+  // Bottom-menu button labels are navigation, never announcements (admin included).
+  const menuButtons = ['🛍 Buy access', '▶️ Demo & how to use', '📦 My APK & keys', '❓ Help', '🆓 Free Instagram APK', '🏠 Menu'];
+  if (text && menuButtons.includes(text)) return null;
   const media = message.photo || message.video || message.document || message.animation || message.voice || message.audio || message.sticker;
   if (text || media) return { text: text ?? '', copy: true };
   return null;

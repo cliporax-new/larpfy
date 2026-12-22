@@ -1,7 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { PUBLIC_PLANS } from '../_shared/public-payment-plans.ts';
 import { paymentDb, botCall, oxaCall, verifyAndFulfill, deliverOrder } from '../_shared/public-payments.ts';
-import { sendPurchasedApk } from '../_shared/public-apk-delivery.ts';
+import { sendPurchasedApk, sendFreeInstagramApk } from '../_shared/public-apk-delivery.ts';
 import { BOT_HOME, BOT_PLANS, BOT_HELP, BOT_DEMO, BOT_BOTTOM_MENU, BOT_RETURN_URL, botCommand, accessIsUsable, accessFailureReason, isRecentPurchase, productPlans } from '../_shared/public-bot-menu.ts';
 import { PRODUCTS, parsePurchase } from '../_shared/public-products.ts';
 import { reportBotEvent } from '../_shared/public-bot-notifications.ts';
@@ -66,6 +66,7 @@ Deno.serve(async (req: Request) => {
         await botCall('sendMessage', { chat_id: chat, ...productPlans(action === 'product:tiktok' ? 'tiktok' : 'instagram') });
       } else if (action.startsWith('menu:')) {
         if (action === 'menu:keys') await recoverPurchases(chat);
+        else if (action === 'menu:free') await sendFreeInstagramApk(botCall, chat);
         else await botCall('sendMessage', { chat_id: chat, ...(action === 'menu:help' ? BOT_HELP : action === 'menu:demo' ? BOT_DEMO : BOT_HOME) });
       } else if (action.startsWith('check:')) {
         const id = action.slice(6);
@@ -134,7 +135,9 @@ Deno.serve(async (req: Request) => {
         const { data: recent } = await db.from('oxapay_orders').select('created_at').eq('telegram_chat_id', chat).eq('status', 'paid').order('created_at', { ascending: false }).limit(1).maybeSingle();
         if (isRecentPurchase(recent?.created_at)) return new Response('ok', { headers: corsHeaders });
       }
-      if (command === '/mykey' || command === '/key' || (command === '/start' && message.text.trim().split(/\s+/)[1] === 'mykey')) {
+      if (command === '/free') {
+        await sendFreeInstagramApk(botCall, chat);
+      } else if (command === '/mykey' || command === '/key' || (command === '/start' && message.text.trim().split(/\s+/)[1] === 'mykey')) {
         await recoverPurchases(chat);
       } else {
         const menu = command === '/help' ? BOT_HELP : command === '/demo' ? BOT_DEMO : BOT_HOME;

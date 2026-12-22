@@ -1,6 +1,7 @@
 // Telegram stores the supplied APK; this identifier is reusable by this bot only.
 import { PRODUCTS, type Product } from './public-products.ts';
 import { TUTORIAL_URLS } from './public-bot-menu.ts';
+import { runtimeSetting } from './runtime-setting.ts';
 export const PUBLIC_APK_FILE_ID = 'BQACAgEAAxkDAAMMau-uysTrJJ-gvyyzv3-j_N4EbBMAAkcKAAItQYFHdZwZX498Yhk9BA';
 
 type BotCall = (method: string, body: Record<string, unknown>) => Promise<unknown>;
@@ -20,5 +21,20 @@ export async function sendPurchasedApk(
     parse_mode: 'HTML',
     caption: `✅ <b>Payment verified!</b>\n${PRODUCTS[product].title}\n\nYour access key:\n<code>${escapeHtml(access.key)}</code>\n\nValid until: ${access.expires_at ? new Date(access.expires_at).toUTCString() : 'Lifetime'}\n\n📲 Install the APK above, copy your key and enter it in this app.\n▶️ Need help editing? Watch your app’s YouTube how-to guide below — the same video shown in the demo.`,
     reply_markup: { inline_keyboard: [[{ text: '📋 Copy access key', copy_text: { text: access.key } }], [{ text: '▶️ YouTube · How to use', url: TUTORIAL_URLS[product] }]] },
+  });
+}
+// Free Instagram APK: no key, no payment. Ads + fewer features; paid version via Buy access.
+export async function sendFreeInstagramApk(call: BotCall, chatId: string) {
+  const fileId = runtimeSetting('INSTAGRAM_FREE_APK_FILE_ID', '');
+  if (!fileId) {
+    await call('sendMessage', { chat_id: chatId, text: '🆓 Free Instagram APK abhi available nahi hai. Thodi der baad phir try karo, ya Buy access se paid version lo.' });
+    return;
+  }
+  await call('sendDocument', {
+    chat_id: chatId,
+    document: fileId,
+    parse_mode: 'HTML',
+    caption: '🆓 <b>Instagram Editor — FREE version</b>\n\n✅ Bilkul free hai, koi key ya payment nahi chahiye\n📺 Is version me ads aayenge\n⚙️ Kuch features kam hain\n\n📲 APK install karke use karo.\n🚀 Full features + no ads ke liye "Buy access" se paid version lo.',
+    reply_markup: { inline_keyboard: [[{ text: '🛍 Buy access', callback_data: 'menu:home' }], [{ text: '▶️ Demo & how to use', callback_data: 'menu:demo' }]] },
   });
 }

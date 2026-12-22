@@ -23,6 +23,7 @@ export const BOT_HOME = {
   parse_mode: 'HTML',
   reply_markup: { inline_keyboard: [
     [{ text: '📸 Instagram Editor', callback_data: 'product:instagram' }, { text: '🎵 TikTok Editor', callback_data: 'product:tiktok' }],
+    [{ text: '🆓 Free Instagram APK', callback_data: 'menu:free' }],
     [{ text: '▶️ YouTube · Instagram demo', url: TUTORIAL_URLS.instagram }],
     [{ text: '▶️ YouTube · TikTok demo', url: TUTORIAL_URLS.tiktok }],
     [{ text: '📦 My APK & keys', callback_data: 'menu:keys' }, { text: '❓ Help', callback_data: 'menu:help' }],
@@ -34,6 +35,7 @@ export const BOT_BOTTOM_MENU = {
   keyboard: [
     [{ text: '🛍 Buy access' }, { text: '▶️ Demo & how to use' }],
     [{ text: '📦 My APK & keys' }, { text: '❓ Help' }],
+    [{ text: '🆓 Free Instagram APK' }],
     [{ text: '🏠 Menu' }],
   ],
   resize_keyboard: true,
@@ -44,6 +46,7 @@ export function botCommand(text: string) {
   const shortcuts: Record<string, string> = {
     '🛍 Buy access': '/buy', '▶️ Demo & how to use': '/demo',
     '📦 My APK & keys': '/mykey', '❓ Help': '/help', '🏠 Menu': '/menu',
+    '🆓 Free Instagram APK': '/free',
   };
   return shortcuts[text.trim()] ?? text.trim().split(/\s/)[0].split('@')[0];
 }
@@ -59,6 +62,7 @@ export const BOT_DEMO = {
 export function productPlans(product: Product) {
   return { ...BOT_PLANS, text: `${product === 'instagram' ? '📸' : '🎵'} <b>${PRODUCTS[product].title.toUpperCase()}</b>\n\n▶️ <b>Demo & how to use — on YouTube</b>\nSee this app’s interface and how to edit before buying. You can watch the same guide anytime after purchase.\n\n✅ Selected app: <b>${PRODUCTS[product].title}</b>\n📦 Includes this app’s Android APK + access key.\n\n⏳ <b>Choose your access duration</b>\nMonthly = 30 days · Lifetime = no expiry\n💳 Prices below are in USD.\n\n🔒 Delivery starts after payment verification.`, reply_markup: { inline_keyboard: [
     [{ text: '▶️ YouTube · Demo & how to use', url: TUTORIAL_URLS[product] }],
+    ...(product === 'instagram' ? [[{ text: '🆓 Free Instagram APK (ads, kam features)', callback_data: 'menu:free' }]] : []),
     ...Object.entries(PUBLIC_PLANS).map(([id, plan]) => [{ text: `${plan.title} — $${plan.amount}`, callback_data: `buy:${product}:${id}` }]),
     [{ text: '⬅️ Change app', callback_data: 'menu:home' }],
   ] } };
