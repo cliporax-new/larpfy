@@ -27,14 +27,14 @@ export async function sendPurchasedApk(
 export async function sendFreeInstagramApk(call: BotCall, chatId: string) {
   const fileId = runtimeSetting('INSTAGRAM_FREE_APK_FILE_ID', '');
   if (!fileId) {
-    await call('sendMessage', { chat_id: chatId, text: '🆓 Free Instagram APK abhi available nahi hai. Thodi der baad phir try karo, ya Buy access se paid version lo.' });
+    await call('sendMessage', { chat_id: chatId, text: '🆓 The free Instagram APK is not available right now. Please try again in a little while.' });
     return;
   }
   await call('sendDocument', {
     chat_id: chatId,
     document: fileId,
     parse_mode: 'HTML',
-    caption: '🆓 <b>Instagram Editor — FREE version</b>\n\n✅ Bilkul free hai, koi key ya payment nahi chahiye\n📺 Is version me ads aayenge\n⚙️ Kuch features kam hain\n\n📲 APK install karke use karo.\n🚀 Full features + no ads ke liye "Buy access" se paid version lo.',
+    caption: '🆓 <b>Instagram Editor — Free Version</b>\n\nThis version is completely free to use. It includes some ads and a few features are limited.\n\nJust install the APK and start using it. Enjoy!',
     reply_markup: { inline_keyboard: [[{ text: '🛍 Buy access', callback_data: 'menu:home' }], [{ text: '▶️ Demo & how to use', callback_data: 'menu:demo' }]] },
   });
 }

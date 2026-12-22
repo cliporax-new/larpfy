@@ -62,7 +62,7 @@ export const BOT_DEMO = {
 export function productPlans(product: Product) {
   return { ...BOT_PLANS, text: `${product === 'instagram' ? '📸' : '🎵'} <b>${PRODUCTS[product].title.toUpperCase()}</b>\n\n▶️ <b>Demo & how to use — on YouTube</b>\nSee this app’s interface and how to edit before buying. You can watch the same guide anytime after purchase.\n\n✅ Selected app: <b>${PRODUCTS[product].title}</b>\n📦 Includes this app’s Android APK + access key.\n\n⏳ <b>Choose your access duration</b>\nMonthly = 30 days · Lifetime = no expiry\n💳 Prices below are in USD.\n\n🔒 Delivery starts after payment verification.`, reply_markup: { inline_keyboard: [
     [{ text: '▶️ YouTube · Demo & how to use', url: TUTORIAL_URLS[product] }],
-    ...(product === 'instagram' ? [[{ text: '🆓 Free Instagram APK (ads, kam features)', callback_data: 'menu:free' }]] : []),
+    ...(product === 'instagram' ? [[{ text: '🆓 Free Instagram APK (with ads)', callback_data: 'menu:free' }]] : []),
     ...Object.entries(PUBLIC_PLANS).map(([id, plan]) => [{ text: `${plan.title} — $${plan.amount}`, callback_data: `buy:${product}:${id}` }]),
     [{ text: '⬅️ Change app', callback_data: 'menu:home' }],
   ] } };
