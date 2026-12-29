@@ -91,7 +91,8 @@ files are gitignored. If a secret is ever pasted in chat/screenshot, rotate it.
   them; restore your own under `website/src/assets/`, `public/` and storage.
   The free Instagram APK binary is excluded from this GitHub snapshot; it is
   included in the Drive `larpfy-code.zip` backup under
-  `telegram-bot/free-apk/Instagram_Free.apk`
+  `telegram-bot/free-apk/Instagram_Free.apk` (replaced 2026-12-29 with a new
+  free build, 330,441 bytes; paid Instagram/TikTok APKs unchanged)
 - `node_modules`, build output, database data, backups, user data
 
 ## License / purpose
