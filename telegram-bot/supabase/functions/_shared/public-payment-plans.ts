@@ -2,7 +2,7 @@ export const PUBLIC_PLANS = {
   day: { title: '1 day', amount: 1, days: 1 },
   week: { title: '7 days', amount: 5, days: 7 },
   month: { title: 'Monthly · 30 days', amount: 10, days: 30 },
-  lifetime: { title: 'Lifetime', amount: 25, days: null },
+  lifetime: { title: 'Lifetime', amount: 20, days: null },
 } as const;
 
 export function paymentMatches(order: { track_id: string; amount: number | string; currency: string }, payment: { track_id?: unknown; amount?: unknown; currency?: unknown; status?: unknown }): boolean {
@@ -17,6 +17,6 @@ export function verifiedPaymentMatches(order: { id: string; track_id: string; pl
   if (!Object.prototype.hasOwnProperty.call(PUBLIC_PLANS, order.plan_id)) return false;
   const plan = PUBLIC_PLANS[order.plan_id as keyof typeof PUBLIC_PLANS];
   return ['instagram', 'tiktok'].includes(order.product) && order.currency === 'USD'
-    && Number(order.amount) === plan.amount && order.duration_days === plan.days
+    && (Number(order.amount) === plan.amount || (order.plan_id === 'lifetime' && Number(order.amount) === 25)) && order.duration_days === plan.days
     && payment.order_id === order.id && paymentMatches(order, payment);
 }
